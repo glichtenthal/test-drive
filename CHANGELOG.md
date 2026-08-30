@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.6.1
+
+- Replaces the manual zip example with a reproducible skill-creator workflow that excludes repository metadata.
+
 ## v1.6
 
 - Updates install instructions for the current user-skill location, with a compatibility note for older Codex versions.

@@ -49,7 +49,7 @@ Download `test-drive.skill` from the [latest release](../../releases), then add 
 Ask Codex:
 
 ```text
-Install Test Drive v1.6 into ~/.agents/skills
+Install Test Drive v1.6.1 into ~/.agents/skills
 ```
 
 Or install manually:
@@ -58,7 +58,7 @@ Or install manually:
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
   --repo glichtenthal/test-drive \
   --path . \
-  --ref v1.6 \
+  --ref v1.6.1 \
   --method download \
   --name test-drive \
   --dest ~/.agents/skills
@@ -134,14 +134,18 @@ Together they support a judgment workflow: make the mess legible, challenge the 
 
 ## Build the `.skill` yourself
 
-The repo is the skill. To create a local installable `.skill` file, zip the folder from its parent directory while excluding evals and local machine files:
+The repo is the skill. Package it with Anthropic's [skill-creator](https://github.com/anthropics/skills) tooling:
 
 ```bash
-cd path/to/parent
-zip -r test-drive.skill test-drive \
-  -x 'test-drive/evals/*' \
-  -x '*/.DS_Store' \
-  -x '*/__pycache__/*'
+git clone --depth 1 https://github.com/anthropics/skills.git anthropic-skills
+cd anthropic-skills/skills/skill-creator
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install PyYAML
+stage_dir=$(mktemp -d)
+mkdir "$stage_dir/test-drive"
+rsync -a --exclude '.git' /absolute/path/to/test-drive/ "$stage_dir/test-drive/"
+python -m scripts.package_skill "$stage_dir/test-drive" /absolute/path/to/output
 ```
 
 The official release asset is already packaged for install: [test-drive.skill](https://github.com/glichtenthal/test-drive/releases/latest).
