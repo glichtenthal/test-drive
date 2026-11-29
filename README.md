@@ -1,6 +1,6 @@
 # Test Drive
 
-![Test Drive social preview](assets/social-preview.svg)
+![Test Drive. Learn before you commit. Design a trial around the evidence that would change your mind. A gauge marks the decision threshold. Claude and Codex.](assets/social-preview.png)
 
 Test an idea before you trust it.
 
@@ -42,7 +42,7 @@ Test Drive routes by evidence type instead of domain:
 
 ## Install for Claude
 
-Download `test-drive.skill` from the [latest release](../../releases), then add it through your Skills settings.
+Download [test-drive.skill](https://github.com/glichtenthal/test-drive/releases/download/v1.6.1/test-drive.skill), then add it through your Skills settings.
 
 ## Install for Codex
 
@@ -148,7 +148,7 @@ rsync -a --exclude '.git' /absolute/path/to/test-drive/ "$stage_dir/test-drive/"
 python -m scripts.package_skill "$stage_dir/test-drive" /absolute/path/to/output
 ```
 
-The official release asset is already packaged for install: [test-drive.skill](https://github.com/glichtenthal/test-drive/releases/latest).
+The official release asset is already packaged for install: [test-drive.skill](https://github.com/glichtenthal/test-drive/releases/download/v1.6.1/test-drive.skill).
 
 ## Repo layout
 
