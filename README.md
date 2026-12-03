@@ -40,6 +40,8 @@ Test Drive routes by evidence type instead of domain:
 - **Artifact performance:** dry runs, eval cases, rubric scoring, edge cases
 - **Operational feasibility:** connector checks, permission scope, pilot workflows
 
+Using ChatGPT Work? [Download the skill and follow the install steps](https://glichtenthal.github.io/agent-skills/test-drive/#install).
+
 ## Install for Claude
 
 Download [test-drive.skill](https://github.com/glichtenthal/test-drive/releases/download/v1.6.1/test-drive.skill), then add it through your Skills settings.
